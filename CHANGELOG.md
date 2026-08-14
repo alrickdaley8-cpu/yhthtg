@@ -1,5 +1,102 @@
 # Changelog
 
+## 1.0.3 — content update (2026-08-14)
+
+Fixes broken content and adds the missing data files that the mod's own
+recipes and items needed to work. Built with `tools/build_content_update.py`
+from `speedforce_by_yofadda-1.0.2-forge-1.20.1.jar`. All **971 compiled
+`.class` files are byte-for-byte identical** — every change is a JSON/TOML
+resource that Minecraft reads at runtime.
+
+**36 new files, 4 rewritten, +14.4 KB.**
+
+### Fixed — 11 of the 12 spawn eggs rendered as the missing-model cube
+
+Only `reverse_flash_spawn_egg` shipped an item model. The other eleven had
+none, so they showed as the purple-and-black error cube in the creative tab
+and in hand. Each now gets the same `item/template_spawn_egg` model that the
+one working egg already used, which tints itself from the egg's registered
+colours:
+
+`dark_matter_proj`, `neg_speed_force_double`, `neg_speedforce_sentry`,
+`speedforce_double`, `speedforce_sentry`, and the six
+`speedforce_portal_*` colours (black, blue, green, pink, red, yellow).
+
+### Fixed — three advancement icons were invisible or broken
+
+| Advancement | Was | Now |
+|---|---|---|
+| A State of Cellular Excitement | `minecraft:air` — drew nothing | `flash_suit_chestplate` |
+| Protecting Your Fellow Man | `minecraft:air` — drew nothing | `totem_of_undying` |
+| Yo remember this thing called PHYSICS?? | `minecraft:fire` — a block with **no item form**, so it resolved to the missing-texture placeholder | `iron_chestplate` |
+
+### Fixed — "PHYSICS??" was impossible to earn
+
+Its only criterion was `minecraft:impossible`, which never fires on its own.
+Every *other* impossible-triggered advancement in the mod is granted from
+code — verified by scanning all 971 classes for each advancement id, and
+`adv_physics` is the **only** one that appears in none of them. It was
+unobtainable in any playthrough.
+
+It now uses `minecraft:entity_hurt_player` gated on wearing ordinary
+(non-mod) armor, matching its own description: *"Careful, your regular armor
+isn't as fast as you are."*
+
+### Added — recipe book unlocks for all 25 recipes
+
+The mod ships 25 crafting recipes but had **zero** recipe advancements, and
+no code calls `awardRecipes`. In 1.20.1 a recipe with no unlock trigger never
+enters the player's recipe book — no "new recipe" toast, no entry in the
+book, so a player who didn't already know the grid layout could never
+discover it.
+
+Each recipe now has a standard vanilla unlock advancement under
+`advancements/recipes/`, triggered by picking up a key ingredient (the
+mod-namespace one where there is one, so unlocks track progression):
+
+| Unlocked by | Recipes |
+|---|---|
+| `star_capacitor` | Fabricator, S.T.A.R. Reactor, Dark Matter Energy Core, Time/Space GPS |
+| `thermo_weave_fiber` | Thermo Weave cowl / chestplate / leggings / boots, Reinforced Iron Helmet |
+| `dark_matter` | Star Capacitor |
+| `dm_flask` | Dark Matter |
+| `pdm_flask` | Super Compressed Dark Matter Vial |
+| `super_compressed_dark_matter_vial` | Dark Matter Capsule |
+| `dark_matter_energy_core` | Kinetic Dark Matter Generator |
+| `kinetic_dark_matter_generator` | Speedforce Harvester |
+| `speedforce_harvester_chestplate` | Speedforce Dampener |
+| `injector` | Centrifuge |
+| `reinforced_iron_helmet` | Deathgrip Helmet |
+| vanilla ingredient | Flask, Injector, Empty Capsule, Flash Ring, Lab Coat, Power Bar, Thermo Weave Fiber |
+
+### Fixed — the Curios dependency was declared under the wrong mod id
+
+`META-INF/mods.toml` listed `modId="curios_api"`. The actual mod id is
+**`curios`**, so that dependency line matched nothing and was silently inert.
+
+The three dependencies the bytecode hard-requires are now `mandatory=true`
+with real version ranges:
+
+| Mod | Range | Why bounded |
+|---|---|---|
+| `geckolib` | `[4.2,5)` | GeckoLib 5 relocates every class the mod calls and moves assets to `assets/<ns>/geckolib/` |
+| `curios` | `[5.2,6)` | `ICuriosHelper` / `SlotTypePreset`, both called here, are removed after the 5.x line |
+| `playeranimator` | `[1.0,)` | no known incompatible release |
+
+Previously Forge would start the game with these missing and then crash
+during item registration with
+`NoClassDefFoundError: software/bernie/geckolib/animatable/GeoItem`.
+Now it shows the normal readable "missing dependencies" screen instead. See
+`CRASH-FIX-missing-dependencies.md` for the exact files to install.
+
+### Deliberately not changed
+
+`Fabricator`, `SF Centrifuge`, `STAR ON` and `Spatiotemporal Anomoly Reactor`
+have no block loot-table JSON, but all four override `getDrops` (`m_49635_`)
+in bytecode — their drops come from code, not JSON. Adding loot tables would
+have caused **double drops**. `SpeedforceDampenerBlock`, which does *not*
+override it, is the one that correctly ships a loot table.
+
 ## 1.0.2 — polish pass (2026-08-14)
 
 Player-facing polish and localization bug fixes. **No gameplay, balance, or
