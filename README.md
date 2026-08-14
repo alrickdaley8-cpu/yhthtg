@@ -21,7 +21,7 @@ phase through blocks, throw supersonic punches, and build a Dark Matter lab.
 
 | Mod | Required? | Notes |
 |---|---|---|
-| [TickrateAPI](https://www.curseforge.com/minecraft/mc-mods/tickrateapi) | **Required** | Time-dilation / slow-motion effects |
+| [Tickrate API](https://www.curseforge.com/minecraft/mc-mods/tickrate-api) | **Required** | Time-dilation / slow-motion (Flash Time). A working clean-room build is included here as `tickrateapi-1.0.0-forge-1.20.1.jar` — see [`tickrateapi/`](tickrateapi/) |
 | Curios API | Optional | Enables the GPS (belt) and Kinetic Dark Matter Generator (body) slots |
 | GeckoLib | Optional | Animated blocks and entities |
 | PlayerAnimator | Optional | Player running/phasing animations |
@@ -42,10 +42,12 @@ sprint key) · Open Menu
 ```
 speedforce_by_yofadda-1.0.1(Patch1)-forge-1.20.1.jar   original upstream build
 speedforce_by_yofadda-1.0.2-forge-1.20.1.jar           polished build (install this)
+tickrateapi-1.0.0-forge-1.20.1.jar                     required dependency (install this too)
 CHANGELOG.md                                            what changed and why
 tools/build_polished_jar.py                             reproducible patch script
 tools/lang_fixes.json                                   every string change, reviewable
 tools/lang_diff.txt                                     generated before/after diff
+tickrateapi/                                            source + tests for the dependency
 ```
 
 ## Rebuilding 1.0.2 from the original

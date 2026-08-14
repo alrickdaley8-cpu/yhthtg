@@ -14,3 +14,7 @@ Thumbs.db
 *.swp
 .idea/
 .vscode/
+
+# tickrateapi build output (jar is committed; intermediates are not)
+tickrateapi/build/
+tickrateapi/test/out/

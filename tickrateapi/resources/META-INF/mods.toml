@@ -1,0 +1,33 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+issueTrackerURL="https://github.com/alrickdaley8-cpu/yhthtg/issues"
+
+[[mods]]
+modId="tickrateapi"
+version="1.0.0"
+displayName="Tickrate API"
+authors="min01"
+description='''
+A small library mod for tickrate manipulation.
+
+Lets other mods speed up, slow down or freeze individual entities. Provides
+com.min01.tickrateapi.util.TickrateUtil with setTickrate, setBaseTickrate and
+hasTimer, plus a /setTickrate command.
+
+Required by Speedforce By Yo Fadda for its Flash Time ability.
+'''
+
+[[dependencies.tickrateapi]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.tickrateapi]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
