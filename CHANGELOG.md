@@ -1,5 +1,69 @@
 # Changelog
 
+## 1.0.4 — naming & UI correctness (2026-08-14)
+
+A follow-up to 1.0.3. That release fixed everything that *rendered* wrong
+(missing models, broken icons, an unobtainable advancement, the recipe book).
+What was left is that **44 distinct items and mobs shared an identical display
+name**, so you could not tell them apart in the creative tab, in JEI, or from a
+tooltip. Built with `tools/build_content_update_104.py` from
+`speedforce_by_yofadda-1.0.3-forge-1.20.1.jar`. All **971 compiled `.class`
+files are byte-for-byte identical** — only 4 resource entries changed.
+
+### The HUD showed the wrong version
+`ModIDOverlayOverlay` draws the lang string `…mod_id_overlay.label_100`
+straight onto the screen, and its value was still the literal text `1.0.1`.
+A 1.0.3 install displayed "1.0.1" in-game. It now tracks the real version, and
+the build aborts if that key ever disappears.
+
+### 28 invisible-armour pieces were indistinguishable from the real thing
+Every suit ships a second `_inv_` copy of all four pieces, using the same
+inventory model *and* the same name — `flash_suit_chestplate` and
+`flash_suit_inv_chestplate` both read "Flash Suit Chestplate".
+
+They are not redundant duplicates. Each `*Item$Chestplate` class overrides
+`getArmorTexture`: the normal pieces return e.g.
+`textures/entities/deathgrip`, while **every** `_inv_` piece returns
+`textures/entities/invflash` — a 179-byte, fully blank 160×160 PNG. They are
+the worn-but-not-rendered variants. Each is now suffixed **" (Invisible)"**.
+
+### 6 portals and 4 mobs collapsed into 3 names
+- All six portal entities (black/blue/green/pink/red/yellow) and their six
+  spawn eggs read "Speedforce Portal" → now colour-prefixed.
+- `speedforce_double` / `speedforce_sentry` both read "Speedforce Sentry", and
+  `neg_speed_force_double` / `neg_speedforce_sentry` both read "Negative
+  Speedforce Sentry". These are genuinely different registered entity types
+  (both `PathfinderMob` subclasses), so the "double" ones became
+  **"… Double"**.
+
+**Zero duplicate item or entity display names now remain.**
+
+### Removed a dead spawner entry
+Both `lightning_cluster` and `black_lightning_cluster` declared
+`spawners.ambient = [{type: lightning_bolt, weight: 20, minCount: 4,
+maxCount: 4}]`. `LightningBolt` is not a `Mob`, so `NaturalSpawner` can never
+turn that into a spawn — it is dead config whose only possible effect is log
+noise. Dropped from both. Nothing else in the biomes was touched.
+
+### Deliberately left alone
+Investigated and confirmed correct as-is, so **not** changed:
+
+- **Worldgen features/carvers stay empty.** Both dimensions set
+  `default_block` *and* `default_fluid` to `minecraft:void_air`, and the
+  surface rule places `void_air` — there is no solid terrain for a feature to
+  generate on. The empty feature lists match an intentionally void realm.
+- **No entity loot tables added.** Mob drops run in code via
+  `BlueprintDropChanceProcedure` and `ReverseFlashDiesProcedure`, both bound to
+  `LivingDeathEvent` and both spawning `ItemEntity` directly. Loot JSON would
+  **double every drop**.
+- **The empty `speedforce:runnable` block tag stays empty** — no `.class` file
+  references it, so it is a dead tag, not a broken feature.
+- Machine-block loot tables stay absent (those blocks override `getDrops`).
+
+Also verified clean this pass: all 22 sound events resolve to real `.ogg`
+files with subtitles, no model points at a missing texture, all 50 recipes and
+37 advancements reference only real items, and every tag entry resolves.
+
 ## 1.0.3 — content update (2026-08-14)
 
 Fixes broken content and adds the missing data files that the mod's own
