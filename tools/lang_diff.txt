@@ -1,0 +1,269 @@
+# en_us.json diff  (9 added, 82 changed)
+
+## Added (9)
+  + entity.speedforce_by_yofadda.comp_suit_deathgrip
+      'Deathgrip Suit'
+  + entity.speedforce_by_yofadda.comp_suit_flash
+      'Flash Suit'
+  + entity.speedforce_by_yofadda.comp_suit_impulse
+      'Impulse Suit'
+  + entity.speedforce_by_yofadda.comp_suit_kid_flash
+      'Kid Flash Suit'
+  + entity.speedforce_by_yofadda.comp_suit_reverse_flash
+      'Reverse Flash Suit'
+  + entity.speedforce_by_yofadda.comp_suit_stark
+      'Flash Tech Suit'
+  + entity.speedforce_by_yofadda.comp_suit_zoom
+      'Zoom Suit'
+  + entity.speedforce_by_yofadda.speed_winds
+      'Speed Winds'
+  + key.categories.speedforce_by_yofadda
+      'Speed Force By Yo Fadda'
+
+## Changed (82)
+  ~ advancements.adv_the_star.descr
+      - 'Build a Spaciotemporal Anomoly Reactor'
+      + 'Build a Spatiotemporal Anomaly Reactor'
+  ~ block.speedforce_by_yofadda.fabricator_on
+      - 'Fabricator'
+      + 'Fabricator (Running)'
+  ~ block.speedforce_by_yofadda.sf_centrifuge_full
+      - 'Centrifuge'
+      + 'Centrifuge (Loaded)'
+  ~ block.speedforce_by_yofadda.sf_damp_on
+      - 'Speedforce Dampener'
+      + 'Speedforce Dampener (Active)'
+  ~ block.speedforce_by_yofadda.spatiotemporal_anomoly_reactor
+      - 'Spatiotemporal Anomoly Reactor'
+      + 'Spatiotemporal Anomaly Reactor'
+  ~ block.speedforce_by_yofadda.staron
+      - 'Spatiotemporal Anomoly Reactor'
+      + 'Spatiotemporal Anomaly Reactor'
+  ~ block.speedforcebyyofadda.spatiotemporal_anomoly_reactor
+      - 'Spatiotemporal Anomoly Reactor'
+      + 'Spatiotemporal Anomaly Reactor'
+  ~ block.speedforcebyyofadda.staron
+      - 'Spatiotemporal Anomoly Reactor'
+      + 'Spatiotemporal Anomaly Reactor'
+  ~ effect.speedforce_by_yofadda.carrow
+      - 'Carrow'
+      + 'Arrow Catch'
+  ~ effect.speedforce_by_yofadda.dm_proj_launch
+      - 'Dm Proj Launch'
+      + 'Dark Matter Launch'
+  ~ effect.speedforce_by_yofadda.fall_effect
+      - 'FallEffect'
+      + 'Speedforce Landing'
+  ~ effect.speedforce_by_yofadda.leap_effect
+      - 'Leap'
+      + 'Speedforce Leap'
+  ~ effect.speedforce_by_yofadda.neck_snap_manuver
+      - 'Neck Snapped'
+      + 'Neck Snap Maneuver'
+  ~ effect.speedforce_by_yofadda.running
+      - 'Running'
+      + 'Speedforce Running'
+  ~ effect.speedforce_by_yofadda.swimming_effect
+      - 'SwimmingEffect'
+      + 'Speed Swimming'
+  ~ effect.speedforce_by_yofadda.torn
+      - 'Torn'
+      + 'Torn Apart'
+  ~ effect.speedforce_by_yofadda.wall_leap_effect
+      - 'WallLeap'
+      + 'Wall Leap'
+  ~ effect.speedforce_by_yofadda.wall_run_left
+      - 'WallrunLeft'
+      + 'Wall Running (Left)'
+  ~ effect.speedforce_by_yofadda.wall_run_right
+      - 'SwimmingEffect'
+      + 'Wall Running (Right)'
+  ~ effect.speedforce_by_yofadda.wallrun_up
+      - 'SwimmingEffect'
+      + 'Wall Running (Up)'
+  ~ effect.speedforcebyyofadda.dm_proj_launch
+      - 'Dm Proj Launch'
+      + 'Dark Matter Launch'
+  ~ effect.speedforcebyyofadda.fall_effect
+      - 'FallEffect'
+      + 'Speedforce Landing'
+  ~ effect.speedforcebyyofadda.leap_effect
+      - 'Leap'
+      + 'Speedforce Leap'
+  ~ effect.speedforcebyyofadda.running
+      - 'Running'
+      + 'Speedforce Running'
+  ~ effect.speedforcebyyofadda.swimming_effect
+      - 'SwimmingEffect'
+      + 'Speed Swimming'
+  ~ effect.speedforcebyyofadda.wall_leap_effect
+      - 'WallLeap'
+      + 'Wall Leap'
+  ~ effect.speedforcebyyofadda.wall_run_left
+      - 'WallrunLeft'
+      + 'Wall Running (Left)'
+  ~ effect.speedforcebyyofadda.wall_run_right
+      - 'SwimmingEffect'
+      + 'Wall Running (Right)'
+  ~ entity.speedforce_by_yofadda.dark_matter_proj
+      - 'Dark Matter Proj'
+      + 'Dark Matter Projectile'
+  ~ entity.speedforcebyyofadda.dark_matter_proj
+      - 'Dark Matter Proj'
+      + 'Dark Matter Projectile'
+  ~ gui.speedforce_by_yofadda.food_value_test.label_baaa
+      - 'baaa'
+      + 'Nutrition'
+  ~ gui.speedforce_by_yofadda.speedforce_config.button_a
+      - ''
+      + 'Apply'
+  ~ item.speedforce_by_yofadda.blue_print_deathgrip
+      - 'Blueprint'
+      + 'Blueprint: Deathgrip Suit'
+  ~ item.speedforce_by_yofadda.blue_print_flash
+      - 'Blueprint'
+      + 'Blueprint: Flash Suit'
+  ~ item.speedforce_by_yofadda.blue_print_kid_flash
+      - 'Blueprint'
+      + 'Blueprint: Kid Flash Suit'
+  ~ item.speedforce_by_yofadda.blue_print_zoom_cw
+      - 'Blueprint'
+      + 'Blueprint: Zoom Suit'
+  ~ item.speedforce_by_yofadda.configgg
+      - 'CONFIGGG'
+      + 'Speedforce Config'
+  ~ item.speedforce_by_yofadda.dark_matter_proj_spawn_egg
+      - 'Dark Matter Proj Spawn Egg'
+      + 'Dark Matter Projectile Spawn Egg'
+  ~ item.speedforce_by_yofadda.flash_ring_deathgrip
+      - 'Flash Ring'
+      + 'Flash Ring (Deathgrip Suit)'
+  ~ item.speedforce_by_yofadda.flash_ring_flash
+      - 'Flash Ring'
+      + 'Flash Ring (Flash Suit)'
+  ~ item.speedforce_by_yofadda.flash_ring_impulse
+      - 'Flash Ring'
+      + 'Flash Ring (Impulse Suit)'
+  ~ item.speedforce_by_yofadda.flash_ring_kid_flash
+      - 'Flash Ring'
+      + 'Flash Ring (Kid Flash Suit)'
+  ~ item.speedforce_by_yofadda.flash_ring_reverse_flash
+      - 'Flash Ring'
+      + 'Flash Ring (Reverse Flash Suit)'
+  ~ item.speedforce_by_yofadda.flash_ring_stark_suit
+      - 'Flash Ring'
+      + 'Flash Ring (Flash Tech Suit)'
+  ~ item.speedforce_by_yofadda.flash_ring_zoom
+      - 'Flash Ring'
+      + 'Flash Ring (Zoom Suit)'
+  ~ item.speedforce_by_yofadda.flask
+      - 'Flask'
+      + 'Empty Flask'
+  ~ item.speedforce_by_yofadda.hyper_callorie_power_bar
+      - 'Hyper Callorie Power Bar'
+      + 'Hyper Calorie Power Bar'
+  ~ item.speedforce_by_yofadda.injector_speedforce
+      - 'Injector'
+      + 'Injector (Charged)'
+  ~ item.speedforce_by_yofadda.sf_toggle
+      - 'SF Toggle'
+      + 'Speedforce Toggle'
+  ~ item.speedforce_by_yofadda.speedforce_harvester_charged
+      - 'Speedforce Harvester'
+      + 'Speedforce Harvester (Charged)'
+  ~ item.speedforce_by_yofadda.zoom_cw_suit_inv_boots
+      - 'Reverse Flash Boots'
+      + 'Zoom Boots'
+  ~ item.speedforcebyyofadda.dark_mater_capsule
+      - 'Dark Mater Capsule'
+      + 'Dark Matter Capsule'
+  ~ item.speedforcebyyofadda.dark_matter_proj_spawn_egg
+      - 'Dark Matter Proj Spawn Egg'
+      + 'Dark Matter Projectile Spawn Egg'
+  ~ item.speedforcebyyofadda.sf_toggle
+      - 'SF Toggle'
+      + 'Speedforce Toggle'
+  ~ subtitles.dm_boom
+      - ''
+      + 'Dark Matter detonates'
+  ~ subtitles.dm_launch
+      - ''
+      + 'Dark Matter capsule launches'
+  ~ subtitles.dm_proj_boom
+      - ''
+      + 'Dark Matter projectile detonates'
+  ~ subtitles.dm_proj_launch
+      - ''
+      + 'Dark Matter projectile launches'
+  ~ subtitles.dm_proj_rocket
+      - ''
+      + 'Dark Matter projectile soars'
+  ~ subtitles.dm_rocket
+      - ''
+      + 'Rocket roars'
+  ~ subtitles.helmhit
+      - ''
+      + 'Cowl takes a hit'
+  ~ subtitles.necksnap
+      - ''
+      + 'Neck snaps'
+  ~ subtitles.quickvibe
+      - ''
+      + 'Body vibrates'
+  ~ subtitles.ringprep
+      - ''
+      + 'Flash ring clicks open'
+  ~ subtitles.ringshoot
+      - ''
+      + 'Suit bursts from ring'
+  ~ subtitles.sf_break
+      - 'SpeedForceBreak'
+      + 'Speedforce ruptures'
+  ~ subtitles.sf_loop
+      - 'Speed Force Loop'
+      + 'Speedforce hums'
+  ~ subtitles.sf_stormon
+      - ''
+      + 'Speedforce storm gathers'
+  ~ subtitles.soundbarrier_break
+      - ''
+      + 'Sound barrier breaks'
+  ~ subtitles.soundbarrier_whistle
+      - ''
+      + 'Air whistles past'
+  ~ subtitles.sparkloop
+      - ''
+      + 'Lightning crackles'
+  ~ subtitles.speedbarrier_break
+      - ''
+      + 'Speed barrier shatters'
+  ~ subtitles.speedbarrier_whistle
+      - ''
+      + 'Speed barrier whines'
+  ~ subtitles.speedbreak
+      - ''
+      + 'Speedforce snaps'
+  ~ subtitles.speedforcestorm_on
+      - ''
+      + 'Speedforce storm rages'
+  ~ subtitles.speedmining
+      - ''
+      + 'Hands blur through stone'
+  ~ subtitles.speedpunches
+      - ''
+      + 'Flurry of punches'
+  ~ subtitles.speedshock
+      - ''
+      + 'Speedforce impact'
+  ~ subtitles.staroff
+      - ''
+      + 'Reactor powers down'
+  ~ subtitles.staron
+      - ''
+      + 'Reactor powers up'
+  ~ subtitles.suitstretch
+      - ''
+      + 'Suit stretches on'
+  ~ subtitles.vibetear
+      - ''
+      + 'Matter tears apart'
