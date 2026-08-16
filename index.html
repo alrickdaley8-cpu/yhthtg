@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Greedy Grove — Tree Growing Game</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌳</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="game-wrap">
+
+  <!-- ===== World canvas ===== -->
+  <div id="stage">
+    <canvas id="world"></canvas>
+
+    <!-- HUD -->
+    <div id="hud-top">
+      <div class="pill coins-pill">
+        <span class="coin-icon">🪙</span>
+        <div class="coins-col">
+          <span id="coin-amount">0</span>
+          <span id="coin-rate">0/min</span>
+        </div>
+      </div>
+      <button id="mute-btn" class="pill icon-btn" title="Toggle sound">🔊</button>
+    </div>
+
+    <div id="hud-bottom">
+      <div id="hint" class="hint">🌱 Trees grow on their own — <b>tap a golden tree</b> to harvest coins!</div>
+    </div>
+
+    <div id="zoom-controls">
+      <button id="zoom-in" class="zoom-btn">+</button>
+      <button id="zoom-out" class="zoom-btn">−</button>
+    </div>
+  </div>
+
+  <!-- ===== Shop panel ===== -->
+  <aside id="shop">
+    <header class="shop-head">
+      <div class="logo">🌳 <span>Greedy Grove</span></div>
+      <div class="tagline">Plant. Grow. Harvest. Repeat.</div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="plots">Plots</button>
+      <button class="tab" data-tab="upgrades">Upgrades</button>
+      <button class="tab" data-tab="farm">Farm</button>
+    </nav>
+
+    <div class="tab-body">
+      <section id="tab-plots" class="tab-panel active">
+        <div class="card">
+          <div class="card-title">🌱 New plot</div>
+          <div class="card-sub" id="plots-progress">0 / 144 unlocked</div>
+          <button id="buy-plot" class="btn btn-gold big">
+            <span class="btn-label">Plant a plot</span>
+            <span class="btn-cost">🪙 <b id="plot-cost">0</b></span>
+          </button>
+          <div id="plot-error" class="error-msg"></div>
+        </div>
+        <div class="card tip-card">
+          <div class="tip">💡 <b>Tip:</b> you can also click a locked (dark) plot in the field to buy it directly.</div>
+        </div>
+      </section>
+
+      <section id="tab-upgrades" class="tab-panel">
+        <div id="upgrade-list"></div>
+      </section>
+
+      <section id="tab-farm" class="tab-panel">
+        <div class="card">
+          <div class="card-title">⚗️ Super Fertilizer</div>
+          <div class="card-sub">Instantly ripens <b>every</b> tree in your grove.</div>
+          <button id="fert-btn" class="btn btn-green big">
+            <span class="btn-label">Fertilize all trees!</span>
+            <span class="btn-cooldown" id="fert-cd"></span>
+          </button>
+        </div>
+        <div class="card stats-card">
+          <div class="card-title">📊 Grove stats</div>
+          <div class="stat-row"><span>Coins earned</span><b id="stat-earned">0</b></div>
+          <div class="stat-row"><span>Trees harvested</span><b id="stat-harvests">0</b></div>
+          <div class="stat-row"><span>Trees ripened</span><b id="stat-ripened">0</b></div>
+          <div class="stat-row"><span>Grow time (full tree)</span><b id="stat-grow">48s</b></div>
+        </div>
+        <div class="card">
+          <button id="reset-btn" class="btn btn-ghost">🗑 Reset save</button>
+        </div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<!-- ===== Offline progress modal ===== -->
+<div id="offline-modal" class="modal hidden">
+  <div class="modal-box">
+    <div class="modal-emoji">🌅</div>
+    <h2>Welcome back, grower!</h2>
+    <p id="offline-text">While you were away, your grove kept growing.</p>
+    <div class="modal-earn" id="offline-earn">+0 🪙</div>
+    <button id="offline-close" class="btn btn-gold big">Sweet! Collect it</button>
+  </div>
+</div>
+
+<!-- ===== Flash overlay (fertilizer) ===== -->
+<div id="flash" class="flash hidden"></div>
+
+<!-- ===== Toast ===== -->
+<div id="toast"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
