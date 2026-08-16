@@ -1,0 +1,10 @@
+{
+  "name": "Evergreen — Endless Grow",
+  "short_name": "Evergreen",
+  "description": "A real-time endless tree growing game made for touch.",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#061d2c",
+  "theme_color": "#061d2c"
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no"
+    />
+    <meta name="theme-color" content="#061d2c" />
+    <meta
+      name="description"
+      content="An endless, real-time tree growing game built for touch."
+    />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="stylesheet" href="styles.css" />
+    <title>Evergreen — Endless Grow</title>
+  </head>
+  <body>
+    <main class="app-shell" aria-label="Evergreen tree growing game">
+      <canvas id="gameCanvas" aria-label="Your growing tree"></canvas>
+      <div class="vignette" aria-hidden="true"></div>
+
+      <header class="topbar">
+        <div class="brand" aria-label="Evergreen">
+          <span class="brand-mark" aria-hidden="true">
+            <i></i><i></i><i></i>
+          </span>
+          <span>EVERGREEN</span>
+        </div>
+        <div class="top-actions">
+          <button id="soundButton" class="round-button" type="button" aria-label="Turn ambient sound on" aria-pressed="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h3l4 3V7l-4 3H4Zm10.5 2a3.5 3.5 0 0 0-1.75-3.03v6.06A3.5 3.5 0 0 0 14.5 12Zm0-7.5v2.05a6 6 0 0 1 0 10.9v2.05a8 8 0 0 0 0-14.9Z"/></svg>
+          </button>
+          <button id="helpButton" class="round-button" type="button" aria-label="How to play">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.75a9.25 9.25 0 1 0 0 18.5 9.25 9.25 0 0 0 0-18.5Zm0 16.5a7.25 7.25 0 1 1 0-14.5 7.25 7.25 0 0 1 0 14.5Zm-.08-4.2h.16c.55 0 1-.45 1-1v-.37c0-.93.5-1.38 1.29-1.98.84-.64 1.63-1.47 1.63-2.91 0-2.16-1.73-3.54-4.03-3.54-1.84 0-3.3.84-4.1 2.15a1 1 0 0 0 1.71 1.04c.47-.77 1.2-1.19 2.28-1.19 1.13 0 2.05.56 2.05 1.62 0 .64-.38 1.02-1.08 1.56-.9.7-1.84 1.59-1.84 3.25v.37c0 .55.45 1 1 1ZM12 17.92a1.22 1.22 0 1 0 0-2.44 1.22 1.22 0 0 0 0 2.44Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <section class="world-bar" aria-label="World status">
+        <div class="biome-chip">
+          <span class="orb" aria-hidden="true"></span>
+          <span>
+            <small>SKY GARDEN</small>
+            <strong id="biomeName">Dawn Canopy</strong>
+          </span>
+        </div>
+        <button id="sapButton" class="sap-chip" type="button" aria-label="View sap balance">
+          <span class="sap-icon" aria-hidden="true">✦</span>
+          <strong id="sapValue">240</strong>
+          <small>SAP</small>
+        </button>
+      </section>
+
+      <section class="growth-card" aria-label="Tree height">
+        <p class="eyebrow">CURRENT HEIGHT</p>
+        <div class="height-line">
+          <strong id="heightValue">12.4 m</strong>
+          <span class="live-dot"><i></i>LIVE</span>
+        </div>
+        <div class="growth-meta">
+          <span id="growthRate">+0.81 m/min</span>
+          <span class="meta-divider"></span>
+          <span id="zoomStatus">camera easing out</span>
+        </div>
+      </section>
+
+      <aside class="edge-tools" aria-label="Garden tools">
+        <button id="photoButton" class="tool-button" type="button" aria-label="Capture a snapshot">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.4 4.5 9.65 3h4.7l1.25 1.5H19A2.5 2.5 0 0 1 21.5 7v10A2.5 2.5 0 0 1 19 19.5H5A2.5 2.5 0 0 1 2.5 17V7A2.5 2.5 0 0 1 5 4.5h3.4ZM12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0-2a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+        </button>
+        <button id="pauseButton" class="tool-button" type="button" aria-label="Pause growth" aria-pressed="false">
+          <svg id="pauseIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.25 4.5h3.1v15h-3.1v-15Zm6.4 0h3.1v15h-3.1v-15Z"/></svg>
+        </button>
+      </aside>
+
+      <div id="tapHint" class="tap-hint" aria-hidden="true">
+        <span>tap the sky to send sunlight</span>
+        <i></i>
+      </div>
+
+      <section class="bottom-sheet" aria-label="Tree controls">
+        <div class="sheet-grabber" aria-hidden="true"></div>
+        <div class="tree-title-row">
+          <div class="tree-identity">
+            <span id="rarityBadge" class="rarity-badge rarity-uncommon">UNCOMMON</span>
+            <h1 id="treeName">Lumen Willow</h1>
+            <p id="treeTrait">Solar-kissed · +18% leaf yield</p>
+          </div>
+          <button id="detailsButton" class="details-button" type="button">DETAILS <span>↗</span></button>
+        </div>
+
+        <div class="level-row">
+          <div class="level-label"><span>GROWTH RING <b id="levelValue">04</b></span><span id="levelPct">68%</span></div>
+          <div class="progress-track"><span id="levelProgress"></span></div>
+          <div class="milestone-row"><span id="currentMilestone">12 m</span><span id="nextMilestone">20 m</span></div>
+        </div>
+
+        <div class="control-row">
+          <button id="collectionButton" class="side-control" type="button" aria-label="Open seed collection">
+            <span class="control-icon seed-glyph" aria-hidden="true"></span>
+            <span>SEEDS</span>
+            <b id="seedCount">3</b>
+          </button>
+          <button id="growButton" class="grow-button" type="button" aria-label="Hold to nourish your tree">
+            <span class="grow-halo" aria-hidden="true"></span>
+            <span class="grow-sprout" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="grow-label"><b id="growLabel">HOLD TO GROW</b><small id="growSubLabel">+ 3× sunlight</small></span>
+          </button>
+          <button id="marketButton" class="side-control" type="button" aria-label="Open the sap store">
+            <span class="control-icon shop-glyph" aria-hidden="true"></span>
+            <span>SHOP</span>
+          </button>
+        </div>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+      <div id="modalBackdrop" class="modal-backdrop is-hidden" aria-hidden="true">
+        <section id="modalSheet" class="modal-sheet" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button id="closeModalButton" class="modal-close" type="button" aria-label="Close">×</button>
+          <div class="sheet-grabber modal-grabber" aria-hidden="true"></div>
+          <p id="modalKicker" class="eyebrow">YOUR NURSERY</p>
+          <h2 id="modalTitle">Seeds &amp; discoveries</h2>
+          <div id="modalContent"></div>
+        </section>
+      </div>
+    </main>
+
+    <script src="game.js"></script>
+  </body>
+</html>
