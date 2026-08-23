@@ -1,0 +1,22 @@
+license="MIT"
+
+[[mods]]
+modId="essentialcommands"
+version="1.0.0"
+displayName="Essential Commands"
+authors="Arena AI"
+description="Configurable, permission-based essential utility commands (home, warp, spawn, back, nickname, tpa, etc.) for NeoForge servers."
+
+[[dependencies.essentialcommands]]
+modId="neoforge"
+type="required"
+versionRange="[21.1,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.essentialcommands]]
+modId="minecraft"
+type="required"
+versionRange="[1.21.1]"
+ordering="NONE"
+side="BOTH"
