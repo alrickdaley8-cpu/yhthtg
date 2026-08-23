@@ -6,9 +6,16 @@ import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+import net.neoforged.neoforge.event.server.ServerStartedEvent;
 
 @EventBusSubscriber(modid = EssentialCommands.MODID)
 public class PlayerEventListener {
+    @SubscribeEvent
+    public static void onServerStarted(ServerStartedEvent event) {
+        // Automatically load and recreate saved custom dimensions on server start
+        DimensionManager.loadSavedDimensions(event.getServer());
+    }
+
     @SubscribeEvent
     public static void onPlayerDeath(LivingDeathEvent event) {
         if (event.getEntity() instanceof ServerPlayer player) {

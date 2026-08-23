@@ -16,5 +16,6 @@ public class CommandRegistration {
         TpaCommand.register(dispatcher);
         BackCommand.register(dispatcher);
         UtilityCommands.register(dispatcher);
+        DimensionCommand.register(dispatcher);
     }
 }

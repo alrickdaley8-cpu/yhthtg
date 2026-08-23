@@ -58,6 +58,9 @@ public class EssentialCommandsSavedData extends SavedData {
     private final Map<String, Long> lastSeenByName = new HashMap<>();
     private final Map<String, String> nicknameNameMapping = new HashMap<>();
 
+    // Custom dimensions generated
+    private final Map<String, String> customDimensions = new HashMap<>();
+
     public EssentialCommandsSavedData() {}
 
     public static EssentialCommandsSavedData get(MinecraftServer server) {
@@ -187,6 +190,20 @@ public class EssentialCommandsSavedData extends SavedData {
         return lastSeenByName.get(name);
     }
 
+    public Map<String, String> getCustomDimensions() {
+        return customDimensions;
+    }
+
+    public void addCustomDimension(String name, String type) {
+        customDimensions.put(name, type);
+        setDirty();
+    }
+
+    public void removeCustomDimension(String name) {
+        customDimensions.remove(name);
+        setDirty();
+    }
+
     @Override
     public CompoundTag save(CompoundTag tag, HolderLookup.Provider lookupProvider) {
         // Save homes
@@ -252,6 +269,13 @@ public class EssentialCommandsSavedData extends SavedData {
             lastSeenByNameTag.putLong(entry.getKey(), entry.getValue());
         }
         tag.put("lastSeenByName", lastSeenByNameTag);
+
+        // Save custom dimensions
+        CompoundTag dimsTag = new CompoundTag();
+        for (Map.Entry<String, String> entry : customDimensions.entrySet()) {
+            dimsTag.putString(entry.getKey(), entry.getValue());
+        }
+        tag.put("customDimensions", dimsTag);
 
         return tag;
     }
@@ -354,6 +378,14 @@ public class EssentialCommandsSavedData extends SavedData {
             CompoundTag lastSeenByNameTag = tag.getCompound("lastSeenByName");
             for (String name : lastSeenByNameTag.getAllKeys()) {
                 data.lastSeenByName.put(name, lastSeenByNameTag.getLong(name));
+            }
+        }
+
+        // Load custom dimensions
+        if (tag.contains("customDimensions")) {
+            CompoundTag dimsTag = tag.getCompound("customDimensions");
+            for (String dimName : dimsTag.getAllKeys()) {
+                data.customDimensions.put(dimName, dimsTag.getString(dimName));
             }
         }
 
